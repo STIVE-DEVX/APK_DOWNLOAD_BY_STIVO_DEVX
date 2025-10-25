@@ -13,27 +13,27 @@ async function searchAPKs() {
     const errorEl = document.getElementById('error');
     const resultsEl = document.getElementById('results');
     const downloadBtn = document.getElementById('downloadBtn');
-
+    
     if (!query) {
         showError('Please enter an APK name to search');
         return;
     }
-
+    
     loadingEl.style.display = 'block';
     errorEl.style.display = 'none';
     resultsEl.innerHTML = '';
     downloadBtn.disabled = true;
-
+    
     try {
         const response = await fetch(`${API_BASE}?query=${encodeURIComponent(query)}`);
-
+        
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
+        
         const data = await response.json();
-
+        
         loadingEl.style.display = 'none';
         downloadBtn.disabled = false;
-
+        
         if (data && data.length > 0) {
             displayResults(data);
         } else {
@@ -50,15 +50,15 @@ async function searchAPKs() {
 function displayResults(apks) {
     const resultsEl = document.getElementById('results');
     resultsEl.innerHTML = '';
-
+    
     apks.forEach(apk => {
         const apkItem = document.createElement('div');
         apkItem.className = 'apk-item';
-
+        
         apkItem.innerHTML = `
             <div class="apk-header">
                 <img src="${apk.image}" alt="${apk.name}" class="apk-icon" 
-                onerror="this.src='https://cdn-icons-png.flaticon.com/512/888/888857.png'">
+                onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiNmMGYwZjAiLz48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnptLTIgMTVsLTUtNSAxLjQxLTEuNDFMMTAgMTQuMTdsNy41OS03LjU5TDE5IDhsLTkgOXoiIGZpbGw9IiM5OTk5OTkiLz48L3N2Zz4='">
                 <div class="apk-name">${apk.name}</div>
             </div>
             <div class="apk-details">
@@ -73,7 +73,7 @@ function displayResults(apks) {
                 📥 Download APK
             </button>
         `;
-
+        
         resultsEl.appendChild(apkItem);
     });
 }
@@ -106,7 +106,7 @@ function showSuccess(message) {
     errorEl.style.display = 'block';
     errorEl.style.background = '#d4edda';
     errorEl.style.color = '#155724';
-
+    
     setTimeout(() => {
         errorEl.style.display = 'none';
         errorEl.style.background = '#f8d7da';
